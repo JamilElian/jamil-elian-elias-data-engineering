@@ -6,12 +6,12 @@ Welcome! This directory contains hands-on labs, cloud architectures, and data en
 
 ## Tech Stack & Cloud Services
 
-* **Data Warehousing & Analytics:** BigQuery (Console UI, `bq` CLI, GoogleSQL, DDL / CTAS)
+* **Data Warehousing, Analytics & CDC:** BigQuery (Console UI, `bq` CLI, GoogleSQL, DDL / CTAS), Datastream (CDC Replication, Connection Profiles, Streams)
 * **Compute & Serverless:** Compute Engine, Cloud Run, Google Cloud Marketplace, Infrastructure Manager, Cloud Shell (`gcloud` CLI)
-* **Storage & Managed Databases:** Cloud Storage (`gcloud storage` / `gsutil`), Cloud SQL for MySQL 8.4
+* **Storage & Managed Databases:** Cloud Storage (`gcloud storage` / `gsutil`), Cloud SQL for MySQL 8.4, Cloud SQL for PostgreSQL 14 (`pgoutput` logical replication)
 * **Containers & CI/CD:** Docker, Artifact Registry, Cloud Build, Node.js / Express
-* **Networking & Security:** VPC Networks (Auto/Custom Modes), External IP Routing, VPC Firewall Rules, Cloud SQL Authorized Networks, Object ACLs
-* **Application Stacks:** Linux (Ubuntu / Debian 12 bookworm), Apache HTTP Server, MySQL, PHP (PDO)
+* **Networking & Security:** VPC Networks (Auto/Custom Modes), External IP Routing, VPC Firewall Rules, Cloud SQL Authorized Networks, IP Allowlisting, Object ACLs
+* **Application Stacks:** Linux (Ubuntu / Debian 12 bookworm), Apache HTTP Server, MySQL, PostgreSQL, PHP (PDO)
 
 ---
 
@@ -26,7 +26,8 @@ google_cloud/
 │   │   └── getting_started_with_cloud_storage_and_cloud_sql/               # Apache/PHP VM + Cloud Storage + Cloud SQL integration
 │   └── hello_cloud_run/                                                    # Containerized Node.js app on Cloud Run
 ├── introduction_to_data_engineering_on_google_cloud/
-│   └── loading_data_into_bigquery/                                         # BigQuery data ingestion (CSV, GCS, DDL)
+│   ├── loading_data_into_bigquery/                                         # BigQuery data ingestion (CSV, GCS, DDL)
+│   └── datastream_postgresql_replication_to_bigquery/                      # Real-time CDC replication from Cloud SQL PostgreSQL to BigQuery
 └── README.md                                                               # Google Cloud labs overview and index
 ```
 
@@ -44,3 +45,4 @@ google_cloud/
 ### Introduction to Data Engineering on Google Cloud (`introduction_to_data_engineering_on_google_cloud/`)
 
 * **Loading Data into BigQuery (`loading_data_into_bigquery/`):** Created a BigQuery dataset (`nyctaxi`), ingested a local CSV subset of 2018 NYC Yellow Taxi trips (`10,018` rows) with schema auto-detection, appended a second subset from **Google Cloud Storage** using `bq load --noreplace`, and materialized a filtered January subset (`nyctaxi.january_trips`) via GoogleSQL **DDL (`CREATE TABLE AS SELECT`)** to analyze fare and trip distance metrics.
+* **Datastream: PostgreSQL Replication to BigQuery (`datastream_postgresql_replication_to_bigquery/`):** Provisioned a **Cloud SQL for PostgreSQL 14** instance (`postgres-db`) with logical decoding enabled, configured a publication and `pgoutput` logical replication slot, set up Datastream source/destination connection profiles with regional IP allowlisting, launched a continuous CDC stream (`test-stream`) in `Merge` write mode, and verified both initial backfill and live `INSERT`, `UPDATE`, and `DELETE` changes in BigQuery.
