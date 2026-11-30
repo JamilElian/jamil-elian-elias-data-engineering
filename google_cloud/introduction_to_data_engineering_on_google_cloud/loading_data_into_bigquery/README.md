@@ -44,8 +44,9 @@ This lab covers foundational data ingestion and table creation workflows in **Go
 loading_data_into_bigquery/
 ├── screenshots/        # 28 step-by-step execution screenshots (.PNG)
 ├── src/
-│   ├── bq_load_gcs.sh  # CLI command appending GCS CSV subset into nyctaxi.2018trips
-│   └── queries.sql     # StandardSQL analytical queries and DDL table creation script
+│   ├── bq_load_gcs.sh                             # CLI command appending GCS CSV subset into nyctaxi.2018trips
+│   └── queries.sql                                # StandardSQL analytical queries and DDL table creation script
+│   └── nyc_tlc_yellow_trips_2018_subset_1.csv     # CSV File
 └── README.md           # Lab documentation, pipeline architecture, and evidence
 ```
 
