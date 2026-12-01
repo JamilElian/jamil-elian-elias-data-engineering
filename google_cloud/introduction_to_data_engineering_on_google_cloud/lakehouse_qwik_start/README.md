@@ -1,4 +1,4 @@
-# Lakehouse: Qwik Start (`GSP1040`)
+# Lakehouse: Qwik Start
 
 ## Overview
 
