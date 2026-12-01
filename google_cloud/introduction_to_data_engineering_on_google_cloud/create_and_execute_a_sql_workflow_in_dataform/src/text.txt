@@ -1,0 +1,5 @@
+service-688414287010@gcp-sa-dataform.iam.gserviceaccount.com.
+
+service-688414287010@gcp-sa-dataform.iam.gserviceaccount.com:
+
+roles/bigquery.jobUser on qwiklabs-gcp-04-a12beabb5add
