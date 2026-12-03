@@ -337,25 +337,25 @@ WHERE ride_status = 'enroute';
     ![Looker Studio Select Date Hour Minute](screenshots/59_looker_studio_select_date_hour_minute.PNG)
 
 60. **Confirming Timestamp Granularity Change:** Clicked **CONTINUE** to convert `timestamp` to `Date Hour Minute (YYYYMMDDhhmm)`.
-    ![Looker Studio Confirm Timestamp Format](screenshots/60_looker_studio_confirm_timestamp_format.png)
+    ![Looker Studio Confirm Timestamp Format](screenshots/60_looker_studio_confirm_timestamp_format.PNG)
 
 61. **Applying `Date Hour Minute` Schema Change:** Verified `Date Hour Minute` on `timestamp` and clicked **Done**.
-    ![Looker Studio Timestamp Date Hour Minute Done](screenshots/61_looker_studio_timestamp_date_hour_minute_done.png)
+    ![Looker Studio Timestamp Date Hour Minute Done](screenshots/61_looker_studio_timestamp_date_hour_minute_done.PNG)
 
 62. **Opening Add a Chart Menu:** Clicked **Add a chart** on the blank report canvas.
-    ![Looker Studio Canvas Add a Chart](screenshots/62_looker_studio_canvas_add_chart.png)
+    ![Looker Studio Canvas Add a Chart](screenshots/62_looker_studio_canvas_add_chart.PNG)
 
 63. **Selecting Time Series Chart:** Chose **Time series** from the chart menu.
-    ![Looker Studio Select Time Series Chart](screenshots/63_looker_studio_select_time_series_chart.png)
+    ![Looker Studio Select Time Series Chart](screenshots/63_looker_studio_select_time_series_chart.PNG)
 
 64. **Placing Time Series Chart & X-Axis:** Positioned the time-series chart in the bottom-left area with `timestamp` on the X-axis.
-    ![Looker Studio Time Series Positioned X Axis](screenshots/64_looker_studio_time_series_positioned_x_axis.png)
+    ![Looker Studio Time Series Positioned X Axis](screenshots/64_looker_studio_time_series_positioned_x_axis.PNG)
 
 65. **Verifying `Date Hour Minute` Dimension Type:** Confirmed `timestamp` uses **Date Hour Minute** in the chart dimension settings.
-    ![Looker Studio Time Series Dimension Format](screenshots/65_looker_studio_time_series_dimension_format.png)
+    ![Looker Studio Time Series Dimension Format](screenshots/65_looker_studio_time_series_dimension_format.PNG)
 
 66. **Setting `meter_reading` as Y-Axis Metric:** Updated the chart metric to `meter_reading` to track meter values over time for `enroute` rides.
-    ![Looker Studio Time Series Metric meter_reading](screenshots/66_looker_studio_time_series_metric_meter_reading.png)
+    ![Looker Studio Time Series Metric meter_reading](screenshots/66_looker_studio_time_series_metric_meter_reading.PNG)
 
 67. **Lab Completion:** Completed **Creating a Streaming Data Pipeline for a Real-Time Dashboard with Dataflow** (`ID: CBL023`) and clicked **End**.
-    ![Lab CBL023 Completed End Lab](screenshots/67_lab_cbl023_completed_end_lab.png)
+    ![Lab CBL023 Completed End Lab](screenshots/67_lab_cbl023_completed_end_lab.PNG)
