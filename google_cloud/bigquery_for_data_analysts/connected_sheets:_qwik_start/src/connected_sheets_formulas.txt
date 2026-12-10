@@ -1,0 +1,16 @@
+# Task 3: Connected Sheets Formulas on bigquery-public-data.chicago_taxi_trips.taxi_trips
+
+# Unique taxi companies (Cell A1):
+=COUNTUNIQUE(taxi_trips!company)
+
+# Trips with tips > 0 (Cell D1):
+=COUNTIF(taxi_trips!tips,">0")
+
+# Trips with fare > 0 (Cell E1):
+=COUNTIF(taxi_trips!fare,">0")
+
+# Share of trips with a tip (Cell F1):
+=D1/E1
+
+# Task 7: Calculated column `tip_percentage`:
+=IF(fare>0,tips/fare*100,0)
