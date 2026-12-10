@@ -20,11 +20,11 @@ Welcome! This directory contains hands-on labs, cloud architectures, and data en
 ```text
 google_cloud/
 ├── bigquery_for_data_analysts/
-│   ├── connected_sheets:_qwik_start/                                # GSP870 (59 screenshots)
+│   ├── connected_sheets:_qwik_start/
 │   ├── creating_permanent_tables_and_access_controlled_views_in_bigquery/
 │   ├── exploring_an_ecommerce_dataset_using_sql_in_google_bigquery/
-│   ├── ingesting_new_datasets_into_bigquery/                        # GSP411 (42 screenshots)
-│   ├── troubleshooting_and_solving_data_join_pitfalls/              # GSP412 (54 screenshots)
+│   ├── ingesting_new_datasets_into_bigquery/
+│   ├── troubleshooting_and_solving_data_join_pitfalls/
 │   └── troubleshooting_common_sql_errors_with_bigquery/
 ├── google_cloud_fundamentals_core_infrastructure/
 │   ├── get_started_with_virtual_private_cloud_netowrking_and_compute_engine/
