@@ -55,6 +55,7 @@ ingesting_new_datasets_into_bigquery/
 ├── screenshots/                     # 42 step-by-step execution screenshots (.PNG)
 ├── src/
 │   └── ingest_datasets_queries.sql  # SQL queries used across Tasks 2, 4, and 5
+│   └── products.csv                 # products table in CSV format
 └── README.md                        # Lab documentation, architecture diagram, and evidence
 ```
 
