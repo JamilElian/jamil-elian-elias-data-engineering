@@ -116,6 +116,7 @@ loading_data_into_bigquery/
 │   ├── load_subset_2.sh
 │   ├── longest_january_trip.sql
 │   └── top_5_expensive_trips.sql
+│   └── nyc_tlc_yellow_trips_2018_subset_1.csv
 └── README.md    # Lab documentation, architecture diagram, SQL/CLI scripts, and verification evidence
 ```
 
