@@ -4,13 +4,13 @@ Welcome! This directory contains hands-on labs, cloud architectures, and data en
 
 ## Tech Stack & Cloud Services
 
-- **Data Warehousing, Analytics & CDC:** BigQuery (Console UI, `bq` CLI, GoogleSQL, Standard SQL, DDL / CTEs, Time-Partitioned Tables, BigLake, Dataplex, Data Catalog Policy Tags), Dataform (SQLX Workflows, Views, Tables, Dependency `${ref(...)}`), Datastream (CDC Replication, Connection Profiles, Streams).
+- **Data Warehousing, Analytics & CDC:** BigQuery (Console UI, `bq` CLI, GoogleSQL, Standard SQL, DDL / CTEs, Time-Partitioned Tables, BigLake, Lakehouse Tables, Federated Queries via `EXTERNAL_QUERY`, Dataplex, Data Catalog Policy Tags), Dataform (SQLX Workflows, Views, Tables, Dependency `${ref(...)}`), Datastream (CDC Replication, Connection Profiles, Streams).
 - **Streaming & Data Processing:** Dataflow (Streaming Templates, JavaScript UDFs), Managed Service for Apache Spark (Serverless Dataproc Runtime 2.2).
 - **Compute & Serverless:** Compute Engine, Cloud Run, Cloud Run Functions (2nd gen, Node.js, Eventarc triggers), Google Cloud Marketplace, Infrastructure Manager, Cloud Shell (`gcloud` CLI).
-- **Storage & Managed Databases:** Cloud Storage (`gcloud storage` / `gsutil`), Cloud SQL for MySQL 8.4, Cloud SQL for PostgreSQL 14 (`pgoutput` logical replication).
+- **Storage & Managed Databases:** Cloud Storage (`gcloud storage` / `gsutil`, Uniform bucket-level access), AlloyDB for PostgreSQL, Cloud SQL for MySQL 8.4, Cloud SQL for PostgreSQL 14 (`pgoutput` logical replication).
 - **Messaging & Event Routing:** Pub/Sub, Eventarc, Cloud Logging.
 - **Visualization & BI:** Looker Studio / Data Studio (Combo Charts, Time Series Charts, Table Charts, BigQuery Custom SQL Connection), Google Sheets (Connected Sheets).
-- **Big Data & File Formats:** Apache Spark / PySpark (`spark_batch` Templates), Apache Avro, Apache Parquet, CSV.
+- **Big Data & File Formats:** Apache Spark / PySpark (`spark_batch` Templates), Apache Iceberg, Apache Avro, Apache Parquet, CSV.
 - **Containers & CI/CD:** Docker, Artifact Registry, Cloud Build, Node.js / Express.
 - **Networking & Security:** VPC Networks (Auto/Custom Mode), Private Google Access, External IP Routing, VPC Firewall Rules, Cloud SQL Authorized Networks, IP Allowlisting, Cloud IAM, Object ACLs.
 - **Application Stack:** Linux (Ubuntu / Debian 12 Bookworm), Apache HTTP Server, MySQL, PostgreSQL, PHP (PDO).
@@ -29,8 +29,13 @@ google_cloud/
 │   ├── troubleshooting_and_solving_data_join_pitfalls/
 │   └── troubleshooting_common_sql_errors_with_bigquery/
 ├── data_engineering_on_google_cloud/
-│   ├── lab_1/
-│   └── loading_data_into_bigquery/
+│   ├── Module_1/
+│   │   ├── datastream_postgresql_replication_to_bigquery/
+│   │   ├── lab_1/
+│   │   └── loading_data_into_bigquery/
+│   └── Module_2/
+│       ├── federated_query_with_bigquery/
+│       └── querying_external_data_and_iceberg_tables/
 ├── google_cloud_fundamentals_core_infrastructure/
 │   ├── get_started_with_virtual_private_cloud_netowrking_and_compute_engine/
 │   ├── google_cloud_fundamentals/
@@ -63,8 +68,16 @@ google_cloud/
 
 ### Data Engineering on Google Cloud (`data_engineering_on_google_cloud/`)
 
-- **Loading data into BigQuery** (`data_engineering_on_google_cloud/loading_data_into_bigquery/`) — Created dataset `nyctaxi` in BigQuery, uploaded a local CSV subset of 2018 NYC yellow taxi trips into `nyctaxi.2018trips` (`10,018` rows, top `fare_amount` of `300`), appended a second subset from Cloud Storage (`gs://cloud-training/OCBL013/nyc_tlc_yellow_trips_2018_subset_2.csv`) via `bq load --source_format=CSV --autodetect --noreplace` (`20,024` total rows), and materialized `nyctaxi.january_trips` (`EXTRACT(Month FROM pickup_datetime)=1`) to query the longest January trip (`trip_distance` = `28.04`), finishing with `Score: 40 / 40`.
-- **BigQuery Data Quality, Curated DDL & Metadata Inspection (`lab_1`)** (`data_engineering_on_google_cloud/lab_1/`) — Audited `nyctaxi.2018trips` (`625.75 KB`) with `COUNTIF` to detect `155` records with `trip_distance <= 0`, `20` records with `fare_amount <= 0`, and `0` out-of-2018 dates, materialized a curated and deduplicated table `nyctaxi.january_trips_clean` (`1,509` rows, `194,661` logical bytes) using `CREATE OR REPLACE TABLE` and `QUALIFY ROW_NUMBER()` with `CAST(... AS NUMERIC)` partitioning, inspected the 17-column schema via `bq show nyctaxi.january_trips_clean`, and documented production edge cases around `--noreplace`, year-agnostic `EXTRACT(Month ...)` filters, and `--autodetect`.
+#### Module 1 (`data_engineering_on_google_cloud/Module_1/`)
+
+- **Datastream: PostgreSQL Replication to BigQuery** (`data_engineering_on_google_cloud/Module_1/datastream_postgresql_replication_to_bigquery/`) — Configured CDC replication from Cloud SQL for PostgreSQL 14 into BigQuery using Datastream connection profiles, IP allowlisting, publications, and a continuous `pgoutput` replication stream (`GSP1052`).
+- **Loading data into BigQuery** (`data_engineering_on_google_cloud/Module_1/loading_data_into_bigquery/`) — Created dataset `nyctaxi` in BigQuery, uploaded a local CSV subset of 2018 NYC yellow taxi trips into `nyctaxi.2018trips` (`10,018` rows, top `fare_amount` of `300`), appended a second subset from Cloud Storage (`gs://cloud-training/OCBL013/nyc_tlc_yellow_trips_2018_subset_2.csv`) via `bq load --source_format=CSV --autodetect --noreplace` (`20,024` total rows), and materialized `nyctaxi.january_trips` (`EXTRACT(Month FROM pickup_datetime)=1`) to query the longest January trip (`trip_distance = 28.04`), finishing with `Score: 40 / 40`.
+- **BigQuery Data Quality, Curated DDL & Metadata Inspection (`lab_1`)** (`data_engineering_on_google_cloud/Module_1/lab_1/`) — Audited `nyctaxi.2018trips` (`625.75 KB`) with `COUNTIF` to detect `155` records with `trip_distance <= 0`, `20` records with `fare_amount <= 0`, and `0` out-of-2018 dates, materialized a curated and deduplicated table `nyctaxi.january_trips_clean` (`1,509` rows, `194,661` logical bytes) using `CREATE OR REPLACE TABLE` and `QUALIFY ROW_NUMBER()` with `CAST(... AS NUMERIC)` partitioning, inspected the 17-column schema via `bq show nyctaxi.january_trips_clean`, and documented production edge cases around `--noreplace`, year-agnostic `EXTRACT(Month ...)` filters, and `--autodetect`.
+
+#### Module 2 (`data_engineering_on_google_cloud/Module_2/`)
+
+- **Federated query with BigQuery** (`data_engineering_on_google_cloud/Module_2/federated_query_with_bigquery/`) — Created an external BigQuery connection (`AlloyDB-weblog` in `us-east4`) to AlloyDB for PostgreSQL (`cymbal-cluster/instances/cymbal-instance`), granted the connection service account **AlloyDB Client** and **BigQuery Connection User** IAM roles, queried live `web_log` records via `EXTERNAL_QUERY`, and executed a federated `INNER JOIN` with native BigQuery table `customers.customer_details`, finishing with `Score: 100 / 100`.
+- **Querying external data and Iceberg tables** (`data_engineering_on_google_cloud/Module_2/querying_external_data_and_iceberg_tables/`) — Created a Cloud Resource connection (`gcs-bucket-qwiklabs-gcp-04-196420d89a05_eds` in `europe-west1`) and an external Lakehouse table (`cymbal_lake.web_log`) over CSV data in Cloud Storage, switched the destination bucket to **Uniform** access control, granted **Storage Object User** to the connection service account, created and loaded an Apache Iceberg table (`cymbal_lake.iceberg_web_log`), and joined it with native BigQuery table `customers.customer_details`, finishing with `Score: 100 / 100`.
 
 ### Google Cloud Fundamentals: Core Infrastructure (`google_cloud_fundamentals_core_infrastructure/`)
 
