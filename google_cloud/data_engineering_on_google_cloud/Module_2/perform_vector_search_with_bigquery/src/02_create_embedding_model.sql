@@ -1,0 +1,3 @@
+CREATE OR REPLACE MODEL `bqml_lab.embedding_model`
+  REMOTE WITH CONNECTION DEFAULT
+  OPTIONS (ENDPOINT = 'text-embedding-005');
