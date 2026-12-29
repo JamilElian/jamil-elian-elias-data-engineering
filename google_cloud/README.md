@@ -35,9 +35,14 @@ google_cloud/
 │   └── troubleshooting_common_sql_errors_with_bigquery/
 ├── data_engineering_on_google_cloud/
 │   ├── Module_1/
+│   │   ├── create_and_execute_a_sql_workflow_in_dataform/
+│   │   ├── creating_a_streaming_data_pipeline_for_a_real_time_dashboard_with_dataflow/
 │   │   ├── datastream_postgresql_replication_to_bigquery/
 │   │   ├── lab_1/
-│   │   └── loading_data_into_bigquery/
+│   │   ├── lakehouse_qwik_start/
+│   │   ├── loading_data_into_bigquery/
+│   │   ├── use_cloud_run_functions_to_load_bigquery/
+│   │   └── use_managed_spark_to_load_bigquery/
 │   ├── Module_2/
 │   │   ├── federated_query_with_bigquery/
 │   │   ├── getting_started_with_bigquery_ml/
@@ -81,9 +86,14 @@ google_cloud/
 
 #### Module 1 (`data_engineering_on_google_cloud/Module_1/`)
 
+* **Create and Execute a SQL Workflow in Dataform** (`data_engineering_on_google_cloud/Module_1/create_and_execute_a_sql_workflow_in_dataform/`) — Created a Dataform repository (`quickstart-repository`) and development workspace (`quickstart-workspace`) in `us-central1`, authored modular SQLX definitions (`quickstart_source` view and `quickstart_table` materialized table using `${ref(...)}` dependency resolution), granted BigQuery IAM permissions to the Dataform service account, and executed the workflow into BigQuery.
+* **Creating a Streaming Data Pipeline for a Real-Time Dashboard with Dataflow** (`data_engineering_on_google_cloud/Module_1/creating_a_streaming_data_pipeline_for_a_real_time_dashboard_with_dataflow/`) — Created the `taxirides` dataset and `DAY`-partitioned `realtime_table` table in BigQuery, staged `schema.json`, `transform.js`, and `ny_taxirides.csv` in Cloud Storage, launched the `Pub/Sub_to_BigQuery` Dataflow streaming template job (`from storage text to bigquery`) with the JavaScript UDF on `n1-standard-1` workers, computed per-minute aggregations (`COUNT`, `MAX`, `MAX_passengers`) with `SUMMARY_VIEW`, stopped the pipeline (`Drain`), and built real-time combo and time-series charts (`data_flow_rides`) in Data Studio / Looker Studio.
 * **Datastream: PostgreSQL Replication to BigQuery** (`data_engineering_on_google_cloud/Module_1/datastream_postgresql_replication_to_bigquery/`) — Configured CDC replication from Cloud SQL for PostgreSQL 14 into BigQuery using Datastream connection profiles, IP allowlisting, publications, and a continuous `pgoutput` replication stream (`GSP1052`).
-* **Loading data into BigQuery** (`data_engineering_on_google_cloud/Module_1/loading_data_into_bigquery/`) — Created dataset `nyctaxi` in BigQuery, uploaded a local CSV subset of 2018 NYC yellow taxi trips into `nyctaxi.2018trips` (`10,018` rows, top `fare_amount` of `300`), appended a second subset from Cloud Storage (`gs://cloud-training/OCBL013/nyc_tlc_yellow_trips_2018_subset_2.csv`) via `bq load --source_format=CSV --autodetect --noreplace` (`20,024` total rows), and materialized `nyctaxi.january_trips` (`EXTRACT(Month FROM pickup_datetime)=1`) to query the longest January trip (`trip_distance = 28.04`), finishing with `Score: 40 / 40`.
 * **BigQuery Data Quality, Curated DDL & Metadata Inspection (`lab_1`)** (`data_engineering_on_google_cloud/Module_1/lab_1/`) — Audited `nyctaxi.2018trips` (`625.75 KB`) with `COUNTIF` to detect `155` records with `trip_distance <= 0`, `20` records with `fare_amount <= 0`, and `0` out-of-2018 dates, materialized a curated and deduplicated table `nyctaxi.january_trips_clean` (`1,509` rows, `194,661` logical bytes) using `CREATE OR REPLACE TABLE` and `QUALIFY ROW_NUMBER()` with `CAST(... AS NUMERIC)` partitioning, inspected the 17-column schema via `bq show nyctaxi.january_trips_clean`, and documented production edge cases around `--noreplace`, year-agnostic `EXTRACT(Month ...)` filters, and `--autodetect`.
+* **Lakehouse Quick Start** (`data_engineering_on_google_cloud/Module_1/lakehouse_qwik_start/`) — Configured a Cloud Resource connection (`us.lakehouse_connection`), built a unified lakehouse over external CSV/Parquet files and native BigQuery tables using BigLake and `EXTERNAL_QUERY`, organized assets under a Dataplex Lake (`lakehouse`), and enforced column-level access control using Data Catalog Policy Tags (`Sensitive` data taxonomy).
+* **Loading data into BigQuery** (`data_engineering_on_google_cloud/Module_1/loading_data_into_bigquery/`) — Created dataset `nyctaxi` in BigQuery, uploaded a local CSV subset of 2018 NYC yellow taxi trips into `nyctaxi.2018trips` (`10,018` rows, top `fare_amount` of `300`), appended a second subset from Cloud Storage (`gs://cloud-training/OCBL013/nyc_tlc_yellow_trips_2018_subset_2.csv`) via `bq load --source_format=CSV --autodetect --noreplace` (`20,024` total rows), and materialized `nyctaxi.january_trips` (`EXTRACT(Month FROM pickup_datetime)=1`) to query the longest January trip (`trip_distance = 28.04`), finishing with `Score: 40 / 40`.
+* **Use Cloud Run Functions to Load BigQuery** (`data_engineering_on_google_cloud/Module_1/use_cloud_run_functions_to_load_bigquery/`) — Configured Eventarc and Pub/Sub IAM permissions (`roles/eventarc.eventReceiver` and `roles/pubsub.publisher`), created a staging Cloud Storage bucket and BigQuery dataset (`sensors`), deployed a 2nd-gen Node.js (`nodejs20`) Cloud Run function (`sensorRecordsTrigger`) triggered by `google.storage.object.finalize`, uploaded `sensor_records.csv` to automatically load `sensors.records` (`10` records) with schema auto-detection, and verified row count via `bq query` and Cloud Logging (`Count: 100 / 100`).
+* **Use Managed Spark to Load BigQuery** (`data_engineering_on_google_cloud/Module_1/use_managed_spark_to_load_bigquery/`) — Enabled VPC Private Google Access on the `default` regional network (`us-central1`), staged a PySpark ingestion script and `campaign.avro` in Cloud Storage, packaged open-source Dataproc templates into a Python `.egg` distribution, and submitted a serverless Managed Spark `BATCH` job (`gcloud dataproc batches submit pyspark`) to load `campaign.avro` into BigQuery (`sensors.campaign`) with automatic schema inference.
 
 #### Module 2 (`data_engineering_on_google_cloud/Module_2/`)
 
