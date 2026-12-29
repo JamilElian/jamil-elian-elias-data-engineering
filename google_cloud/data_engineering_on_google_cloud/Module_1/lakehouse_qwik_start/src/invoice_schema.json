@@ -1,0 +1,47 @@
+[
+  {
+    "name": "invoice_id",
+    "type": "INTEGER",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "customer_id",
+    "type": "INTEGER",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "invoice_date",
+    "type": "TIMESTAMP",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "billing_address",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "billing_city",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "billing_state",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "billing_country",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "billing_postal_code",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "total",
+    "type": "NUMERIC",
+    "mode": "REQUIRED"
+  }
+]
